@@ -1,0 +1,123 @@
+:root {
+  --bg-color: #f4f6f8;
+  --column-bg: #ebecf0;
+  --card-bg: #ffffff;
+  --text-main: #172b4d;
+  --text-muted: #5e6c84;
+  --primary-color: #0052cc;
+  --priority-high: #e53935;
+  --priority-medium: #fb8c00;
+  --priority-low: #43a047;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  padding: 20px;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  background: var(--card-bg);
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.add-task-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.add-task-form input,
+.add-task-form select,
+.add-task-form button {
+  padding: 8px 12px;
+  border: 1px solid #dfe1e6;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.add-task-form button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.column {
+  background-color: var(--column-bg);
+  border-radius: 8px;
+  padding: 15px;
+  min-height: 450px;
+}
+
+.column-title {
+  font-size: 16px;
+  margin-bottom: 15px;
+  color: var(--text-main);
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-card {
+  background-color: var(--card-bg);
+  padding: 14px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.priority {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: bold;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.priority-high { background-color: var(--priority-high); }
+.priority-medium { background-color: var(--priority-medium); }
+.priority-low { background-color: var(--priority-low); }
+
+.task-title {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.task-date {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Responsive Stretch Goal */
+@media (max-width: 700px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}
