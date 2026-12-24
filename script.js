@@ -1,27 +1,51 @@
 const statuses = ['todo', 'doing', 'done'];
+const STORAGE_KEY = 'taskflow_tasks_v1';
 
-let tasks = [
-  { id: 1, title: 'Design Kanban Wireframe', priority: 'high', status: 'todo' },
-  { id: 2, title: 'Setup GitHub Repository', priority: 'medium', status: 'todo' },
-  { id: 3, title: 'Add JavaScript Interactivity', priority: 'high', status: 'doing' },
-  { id: 4, title: 'Complete Week 1 HTML & CSS', priority: 'low', status: 'done' }
-];
+// Load saved tasks or fallback to empty array
+let tasks = [];
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  tasks = saved ? JSON.parse(saved) : [];
+} catch (error) {
+  tasks = [];
+}
+
+let searchQuery = '';
 
 const board = document.getElementById('board');
 const addTaskForm = document.getElementById('add-task-form');
 const titleInput = document.getElementById('task-title-input');
 const priorityInput = document.getElementById('task-priority-input');
+const searchInput = document.getElementById('search-input');
+const importBtn = document.getElementById('import-btn');
+const statusMessage = document.getElementById('status-message');
+
+function saveTasks() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
+
+function showStatus(text, isError = false) {
+  statusMessage.textContent = text;
+  statusMessage.className = isError ? 'status-message status-error' : 'status-message status-success';
+}
 
 function render() {
+  const query = searchQuery.toLowerCase().trim();
+
   statuses.forEach(status => {
     const listEl = document.getElementById(`list-${status}`);
     const countEl = document.getElementById(`count-${status}`);
     listEl.innerHTML = '';
 
-    const filteredTasks = tasks.filter(task => task.status === status);
-    countEl.textContent = filteredTasks.length;
+    const visibleTasks = tasks.filter(task => {
+      const matchesStatus = task.status === status;
+      const matchesSearch = task.title.toLowerCase().includes(query);
+      return matchesStatus && matchesSearch;
+    });
 
-    filteredTasks.forEach(task => {
+    countEl.textContent = visibleTasks.length;
+
+    visibleTasks.forEach(task => {
       const statusIndex = statuses.indexOf(task.status);
       const canMoveLeft = statusIndex > 0;
       const canMoveRight = statusIndex < statuses.length - 1;
@@ -52,7 +76,7 @@ addTaskForm.addEventListener('submit', event => {
   const title = titleInput.value.trim();
 
   if (!title) {
-    alert('Please enter a task title!');
+    showStatus('Please enter a task title!', true);
     return;
   }
 
@@ -63,11 +87,13 @@ addTaskForm.addEventListener('submit', event => {
     status: 'todo'
   });
 
+  saveTasks();
   titleInput.value = '';
+  showStatus('');
   render();
 });
 
-// Event delegation for Move Left, Move Right, and Delete
+// Move and Delete tasks
 board.addEventListener('click', event => {
   const btn = event.target.closest('button[data-action]');
   if (!btn) return;
@@ -80,6 +106,7 @@ board.addEventListener('click', event => {
   if (action === 'delete') {
     if (confirm('Are you sure you want to delete this task?')) {
       tasks.splice(taskIndex, 1);
+      saveTasks();
       render();
     }
   } else if (action === 'left' || action === 'right') {
@@ -88,8 +115,47 @@ board.addEventListener('click', event => {
 
     if (nextIndex >= 0 && nextIndex < statuses.length) {
       tasks[taskIndex].status = statuses[nextIndex];
+      saveTasks();
       render();
     }
+  }
+});
+
+// Live search filter
+searchInput.addEventListener('input', event => {
+  searchQuery = event.target.value;
+  render();
+});
+
+// Import sample tasks from JSONPlaceholder API
+importBtn.addEventListener('click', async () => {
+  importBtn.disabled = true;
+  importBtn.textContent = 'Importing...';
+  showStatus('');
+
+  try {
+    const response = await fetch('https://jsonplaceholder.typicode.com/todos?_limit=5');
+    if (!response.ok) {
+      throw new Error('Failed to fetch sample tasks.');
+    }
+
+    const data = await response.json();
+    const importedTasks = data.map((item, index) => ({
+      id: Date.now() + index,
+      title: item.title,
+      priority: 'medium',
+      status: item.completed ? 'done' : 'todo'
+    }));
+
+    tasks = [...tasks, ...importedTasks];
+    saveTasks();
+    render();
+    showStatus('5 sample tasks imported successfully!');
+  } catch (error) {
+    showStatus('Could not import sample tasks. Please check your internet connection.', true);
+  } finally {
+    importBtn.disabled = false;
+    importBtn.textContent = 'Import sample tasks';
   }
 });
 

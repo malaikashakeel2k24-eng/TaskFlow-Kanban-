@@ -9,7 +9,14 @@
 <body>
 
   <header class="app-header">
-    <h1>TaskFlow</h1>
+    <div class="header-top">
+      <h1>TaskFlow</h1>
+      <div class="header-tools">
+        <input type="text" id="search-input" placeholder="Search tasks...">
+        <button type="button" id="import-btn" class="secondary-btn">Import sample tasks</button>
+      </div>
+    </div>
+
     <form class="add-task-form" id="add-task-form">
       <input type="text" id="task-title-input" placeholder="Enter a new task...">
       <select id="task-priority-input">
@@ -19,6 +26,8 @@
       </select>
       <button type="submit">Add Task</button>
     </form>
+
+    <p id="status-message" class="status-message"></p>
   </header>
 
   <main class="board" id="board">
