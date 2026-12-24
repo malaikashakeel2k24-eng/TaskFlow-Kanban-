@@ -121,3 +121,47 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+
+
+
+
+/* Week 2: Task Card Action Buttons */
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #ebecf0;
+}
+
+.move-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.action-btn {
+  padding: 4px 8px;
+  font-size: 12px;
+  border: 1px solid #dfe1e6;
+  background-color: #f4f5f7;
+  color: var(--text-main);
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.action-btn:hover {
+  background-color: #dfe1e6;
+}
+
+.delete-btn {
+  background-color: #ffebe6;
+  color: #bf2600;
+  border-color: #ffbdad;
+}
+
+.delete-btn:hover {
+  background-color: #ffbdad;
+}

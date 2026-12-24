@@ -10,9 +10,9 @@
 
   <header class="app-header">
     <h1>TaskFlow</h1>
-    <form class="add-task-form">
-      <input type="text" placeholder="Enter a new task..." required>
-      <select>
+    <form class="add-task-form" id="add-task-form">
+      <input type="text" id="task-title-input" placeholder="Enter a new task...">
+      <select id="task-priority-input">
         <option value="low">Low Priority</option>
         <option value="medium" selected>Medium Priority</option>
         <option value="high">High Priority</option>
@@ -21,53 +21,26 @@
     </form>
   </header>
 
-  <main class="board">
+  <main class="board" id="board">
     <!-- To Do Column -->
     <section class="column">
-      <h2 class="column-title">To Do (2)</h2>
-      <div class="task-list">
-        <article class="task-card">
-          <span class="priority priority-high">High</span>
-          <h3 class="task-title">Design Kanban Wireframe</h3>
-          <p class="task-date">Due: Dec 26, 2026</p>
-        </article>
-        <article class="task-card">
-          <span class="priority priority-medium">Medium</span>
-          <h3 class="task-title">Setup GitHub Repository</h3>
-          <p class="task-date">Due: Dec 27, 2026</p>
-        </article>
-      </div>
+      <h2 class="column-title">To Do (<span id="count-todo">0</span>)</h2>
+      <div class="task-list" id="list-todo"></div>
     </section>
 
     <!-- In Progress Column -->
     <section class="column">
-      <h2 class="column-title">In Progress (2)</h2>
-      <div class="task-list">
-        <article class="task-card">
-          <span class="priority priority-high">High</span>
-          <h3 class="task-title">Build HTML & CSS Layout</h3>
-          <p class="task-date">Due: Dec 25, 2026</p>
-        </article>
-        <article class="task-card">
-          <span class="priority priority-low">Low</span>
-          <h3 class="task-title">Write Project README</h3>
-          <p class="task-date">Due: Dec 28, 2026</p>
-        </article>
-      </div>
+      <h2 class="column-title">In Progress (<span id="count-doing">0</span>)</h2>
+      <div class="task-list" id="list-doing"></div>
     </section>
 
     <!-- Done Column -->
     <section class="column">
-      <h2 class="column-title">Done (1)</h2>
-      <div class="task-list">
-        <article class="task-card">
-          <span class="priority priority-low">Low</span>
-          <h3 class="task-title">Accept SkillMe Offer Letter</h3>
-          <p class="task-date">Due: Dec 21, 2026</p>
-        </article>
-      </div>
+      <h2 class="column-title">Done (<span id="count-done">0</span>)</h2>
+      <div class="task-list" id="list-done"></div>
     </section>
   </main>
 
+  <script src="script.js"></script>
 </body>
 </html>
